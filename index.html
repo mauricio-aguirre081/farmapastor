@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Farmacia Pastor | Tu farmacia de confianza en Cafayate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand: { DEFAULT: '#0B7A4B', dark: '#075233', light: '#E7F5EE' },
+          celeste: { DEFAULT: '#74ACDF', light: '#EAF3FB' },
+          sol: { DEFAULT: '#F6B40E', light: '#FFF6DC' },
+          ink: '#14211B',
+        },
+        fontFamily: {
+          display: ['"Bricolage Grotesque"', 'Geist', 'sans-serif'],
+          sans: ['Geist', 'system-ui', 'sans-serif'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; }
+  .coupon { background-image: radial-gradient(circle at 0 50%, transparent 10px, currentColor 10.5px), radial-gradient(circle at 100% 50%, transparent 10px, currentColor 10.5px); }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+</style>
+</head>
+<body class="bg-white text-ink font-sans antialiased">
+
+<!-- Top bar -->
+<div class="bg-brand-dark text-white text-xs sm:text-sm">
+  <div class="mx-auto max-w-6xl px-4 py-2 flex items-center justify-center gap-2 text-center">
+    <i data-lucide="truck" class="w-4 h-4 shrink-0"></i>
+    <span><strong>Delivery sin cargo</strong> en Cafayate · Consultá disponibilidad por WhatsApp</span>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-black/5">
+  <div class="mx-auto max-w-6xl px-4 h-16 flex items-center justify-between gap-4">
+    <a href="#inicio" class="flex items-center gap-2">
+      <img src="./img/farma-pastor-trans.png" alt="Farmacia Pastor" class="h-12 w-auto max-w-[190px] object-contain" />
+    </a>
+    <nav aria-label="Principal" class="hidden md:flex items-center gap-6 text-sm font-medium">
+      <a href="#productos" class="hover:text-brand">Productos</a>
+      <a href="#promos" class="hover:text-brand">Promociones</a>
+      <a href="#cupones" class="hover:text-brand">Cupones</a>
+      <a href="#preguntas" class="hover:text-brand">Preguntas</a>
+    </nav>
+    <button id="openCart" class="relative inline-flex items-center gap-2 rounded-full bg-brand text-white px-4 py-2 text-sm font-semibold hover:bg-brand-dark" aria-label="Ver carrito">
+      <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+      <span class="hidden sm:inline">Mi pedido</span>
+      <span id="cartCount" class="grid place-items-center min-w-5 h-5 px-1 rounded-full bg-sol text-ink text-xs font-bold">0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section id="inicio" class="bg-brand-light">
+    <div class="mx-auto max-w-6xl px-4 py-12 md:py-20 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <span class="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-xs font-semibold text-brand border border-brand/20">
+          <span class="w-2 h-2 rounded-full bg-brand animate-pulse"></span> Atención cercana · Farmacia Pastor
+        </span>
+        <h1 class="mt-4 font-display font-extrabold text-4xl sm:text-5xl md:text-6xl leading-[1.05] text-balance">
+          Tu farmacia de barrio, <span class="text-brand">ahora en tu casa.</span>
+        </h1>
+        <p class="mt-5 text-lg text-ink/70 max-w-md text-pretty">
+          Consultá por medicamentos, productos de cuidado personal y promociones. Armá tu pedido y envialo directamente por WhatsApp.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#productos" class="inline-flex items-center gap-2 rounded-full bg-brand text-white px-6 py-3 font-semibold hover:bg-brand-dark">
+            Ver productos <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a data-wa="Hola! Quería hacer una consulta." target="_blank" rel="noopener" class="wa-link inline-flex items-center gap-2 rounded-full bg-white text-ink px-6 py-3 font-semibold border border-black/10 hover:border-brand">
+            <i data-lucide="message-circle" class="w-4 h-4 text-brand"></i> Consultar por WhatsApp
+          </a>
+        </div>
+        <dl class="mt-10 grid grid-cols-3 gap-4 max-w-md">
+          <div><dt class="text-xs text-ink/60">Delivery</dt><dd class="font-display font-bold text-2xl">Sin cargo</dd></div>
+          <div><dt class="text-xs text-ink/60">Pedidos</dt><dd class="font-display font-bold text-2xl">WhatsApp</dd></div>
+          <div><dt class="text-xs text-ink/60">Ubicación</dt><dd class="font-display font-bold text-xl">Cafayate</dd></div>
+        </dl>
+      </div>
+      <div class="relative">
+        <img src="./img/hero.png" alt="Logo de Farmacia Pastor" class="w-full aspect-[4/3] object-contain bg-white rounded-3xl shadow-xl p-8" />
+        <div class="absolute -bottom-5 left-4 right-4 sm:left-auto sm:right-6 sm:w-64 bg-white rounded-2xl shadow-lg p-4 flex items-center gap-3">
+          <span class="grid place-items-center w-10 h-10 rounded-full bg-sol-light text-ink"><i data-lucide="bike" class="w-5 h-5"></i></span>
+          <div class="text-sm"><p class="font-semibold">Delivery sin cargo</p><p class="text-ink/60">Consultá cobertura y disponibilidad</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust -->
+  <section aria-label="Beneficios" class="border-b border-black/5">
+    <div class="mx-auto max-w-6xl px-4 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-sm">
+      <div class="flex items-center gap-3"><i data-lucide="shield-check" class="w-6 h-6 text-brand shrink-0"></i><span>Consultá por obras sociales y coberturas</span></div>
+      <div class="flex items-center gap-3"><i data-lucide="file-text" class="w-6 h-6 text-brand shrink-0"></i><span>Consultas por WhatsApp</span></div>
+      <div class="flex items-center gap-3"><i data-lucide="credit-card" class="w-6 h-6 text-brand shrink-0"></i><span>Efectivo o transferencia</span></div>
+      <div class="flex items-center gap-3"><i data-lucide="clock" class="w-6 h-6 text-brand shrink-0"></i><span>Atención personalizada</span></div>
+    </div>
+  </section>
+
+  <!-- Promos -->
+  <section id="promos" class="mx-auto max-w-6xl px-4 py-16">
+    <div class="flex items-end justify-between gap-4 mb-8">
+      <div>
+        <p class="text-sm font-semibold text-brand uppercase tracking-wide">Promociones de la semana</p>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-1">Aprovechá antes del domingo</h2>
+      </div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5">
+      <article class="rounded-3xl bg-brand text-white p-6 flex flex-col justify-between min-h-56 md:col-span-2">
+        <div>
+          <span class="inline-block rounded-full bg-sol text-ink text-xs font-bold px-3 py-1">2x1</span>
+          <h3 class="font-display font-extrabold text-3xl sm:text-4xl mt-4 max-w-md text-balance">Segunda unidad gratis en protectores solares</h3>
+          <p class="mt-2 text-white/80">En todas las marcas seleccionadas de dermocosmética.</p>
+        </div>
+        <a href="#productos" data-filter="Dermocosmética" class="filter-link mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-white text-brand px-5 py-2.5 font-semibold">Ver dermo <i data-lucide="arrow-right" class="w-4 h-4"></i></a>
+      </article>
+      <article class="rounded-3xl bg-sol-light p-6 flex flex-col justify-between min-h-56">
+        <div>
+          <span class="inline-block rounded-full bg-ink text-white text-xs font-bold px-3 py-1">-25%</span>
+          <h3 class="font-display font-extrabold text-2xl mt-4 text-balance">Pañales y cuidado del bebé</h3>
+          <p class="mt-2 text-ink/70">Todos los miércoles, sin tope.</p>
+        </div>
+        <a href="#productos" data-filter="Bebés" class="filter-link mt-6 inline-flex w-fit items-center gap-2 font-semibold text-ink underline underline-offset-4">Ver bebés</a>
+      </article>
+      <article class="rounded-3xl bg-celeste-light p-6 flex flex-col justify-between min-h-48">
+        <div>
+          <span class="inline-block rounded-full bg-celeste text-white text-xs font-bold px-3 py-1">Jubilados</span>
+          <h3 class="font-display font-extrabold text-2xl mt-4">15% extra los lunes y martes</h3>
+        </div>
+        <p class="mt-4 text-sm text-ink/70">Presentando DNI y credencial.</p>
+      </article>
+      <article class="rounded-3xl border border-black/10 p-6 flex flex-col justify-between min-h-48 md:col-span-2">
+        <div class="flex items-start gap-4">
+          <span class="grid place-items-center w-12 h-12 rounded-2xl bg-brand-light text-brand shrink-0"><i data-lucide="wallet" class="w-6 h-6"></i></span>
+          <div>
+            <h3 class="font-display font-extrabold text-2xl">xx cuotas sin interés</h3>
+            <p class="mt-1 text-ink/70">Con tarjetas bancarias en compras desde $60.000. Y 10% de reintegro pagando con Mercado Pago.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section id="productos" class="bg-[#F7F9F8]">
+    <div class="mx-auto max-w-6xl px-4 py-16">
+      <p class="text-sm font-semibold text-brand uppercase tracking-wide">Productos</p>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-1">Lo más pedido del barrio</h2>
+      <div id="filters" role="tablist" aria-label="Categorías" class="no-scrollbar mt-6 flex gap-2 overflow-x-auto pb-1"></div>
+      <div id="productGrid" class="mt-6 grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      <p class="mt-6 text-sm text-ink/60">Precios y promociones sujetos a confirmación de stock. ¿No encontrás lo que buscás? <a data-wa="Hola! Estoy buscando un producto que no vi en la web:" target="_blank" rel="noopener" class="wa-link font-semibold text-brand underline underline-offset-4 cursor-pointer">Preguntanos por WhatsApp</a>. Medicamentos con receta: envianos la foto o el número de receta electrónica.</p>
+    </div>
+  </section>
+
+  <!-- Coupons -->
+  <section id="cupones" class="mx-auto max-w-6xl px-4 py-16">
+    <p class="text-sm font-semibold text-brand uppercase tracking-wide">Cupones de descuento</p>
+    <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-1">Copiá tu cupón y aplicalo en el pedido</h2>
+    <div id="couponGrid" class="mt-8 grid sm:grid-cols-3 gap-5"></div>
+    <p class="mt-4 text-xs text-ink/55">Los cupones y promociones publicados deben ser confirmados por Farmacia Pastor antes de su aplicación.</p>
+    <p class="mt-4 text-xs text-ink/55">Los cupones y promociones publicados deben ser confirmados por Farmacia Pastor antes de su aplicación.</p>
+  </section>
+
+  
+
+  <!-- FAQ -->
+  <section id="preguntas" class="mx-auto max-w-3xl px-4 py-16">
+    <p class="text-sm font-semibold text-brand uppercase tracking-wide text-center">Preguntas frecuentes</p>
+    <h2 class="font-display font-extrabold text-3xl sm:text-4xl mt-1 text-center">¿Tenés dudas? Te respondemos</h2>
+    <div id="faqList" class="mt-8 divide-y divide-black/10 border-y border-black/10"></div>
+    <div class="mt-8 rounded-3xl bg-brand-light p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <p class="font-display font-bold text-xl">¿Otra consulta?</p>
+        <p class="text-ink/70 text-sm">Te responde un farmacéutico en minutos.</p>
+      </div>
+      <a data-wa="Hola! Tengo una consulta:" target="_blank" rel="noopener" class="wa-link cursor-pointer inline-flex items-center gap-2 rounded-full bg-brand text-white px-5 py-3 font-semibold hover:bg-brand-dark">
+        <i data-lucide="message-circle" class="w-4 h-4"></i> Escribinos por WhatsApp
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="bg-brand-dark text-white/80 text-sm">
+  <div class="mx-auto max-w-6xl px-4 py-12 grid sm:grid-cols-3 gap-8">
+    <div>
+      <p class="font-display font-extrabold text-white text-lg">Farmacia Pastor</p>
+      <p class="mt-2">Rivadavia 37, Cafayate, Salta</p>
+      <p>Tel. (03868) 42-1214</p>
+      <p class="mt-2"><a class="underline" href="https://www.instagram.com/farmaciapastor/" target="_blank" rel="noopener">Instagram</a> · <a class="underline" href="https://www.facebook.com/p/Farmacia-Pastor-100064082113176/" target="_blank" rel="noopener">Facebook</a></p>
+    </div>
+    <div>
+      <p class="font-semibold text-white">Horarios</p>
+      <p class="mt-2">Consultá los horarios actualizados por WhatsApp o redes sociales.</p>
+      <p>Delivery sin cargo en Cafayate.</p>
+    </div>
+    <div>
+      <p class="font-semibold text-white">Atención farmacéutica</p>
+      <p class="mt-2 text-xs text-white/60">Los pedidos quedan sujetos a confirmación de stock, precio y validación de recetas cuando corresponda. Ante cualquier duda, consultá a tu médico o farmacéutico.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating WhatsApp -->
+<div class="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-3">
+  <div id="waPanel" class="hidden w-[min(20rem,calc(100vw-2rem))] rounded-3xl bg-white shadow-2xl border border-black/5 overflow-hidden">
+    <div class="bg-brand text-white p-4 flex items-center gap-3">
+      <span class="grid place-items-center w-10 h-10 rounded-full bg-white/15"><i data-lucide="user-round" class="w-5 h-5"></i></span>
+      <div><p class="font-semibold leading-tight">Farmacia Pastor</p><p class="text-xs text-white/80">Responde en minutos</p></div>
+    </div>
+    <div class="p-4 space-y-2">
+      <p class="rounded-2xl rounded-tl-sm bg-brand-light p-3 text-sm">¡Hola! ¿En qué te podemos ayudar?</p>
+      <div id="waQuick" class="flex flex-col gap-2 pt-1"></div>
+    </div>
+  </div>
+  <button id="waToggle" class="grid place-items-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg hover:scale-105 transition" aria-expanded="false" aria-controls="waPanel" aria-label="Abrir chat de WhatsApp">
+    <i data-lucide="message-circle" class="w-7 h-7"></i>
+  </button>
+</div>
+
+<!-- Cart drawer -->
+<div id="cartOverlay" class="hidden fixed inset-0 z-50 bg-black/40"></div>
+<aside id="cart" class="fixed inset-y-0 right-0 z-50 h-[100dvh] w-full max-w-md bg-white shadow-2xl translate-x-full transition-transform duration-300 flex flex-col overflow-hidden" aria-label="Mi pedido" aria-hidden="true">
+  <div class="flex items-center justify-between p-5 border-b border-black/10">
+    <h2 class="font-display font-bold text-xl">Mi pedido</h2>
+    <button id="closeCart" class="grid place-items-center w-9 h-9 rounded-full hover:bg-black/5" aria-label="Cerrar"><i data-lucide="x" class="w-5 h-5"></i></button>
+  </div>
+  <div id="cartItems" class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 space-y-3"></div>
+  <div id="cartCheckout" class="shrink-0 border-t border-black/10 bg-white px-4 sm:px-5 pt-3 pb-2 space-y-3 max-h-[58dvh] overflow-y-auto">
+    <form id="couponForm" class="flex gap-2">
+      <label for="couponInput" class="sr-only">Código de cupón</label>
+      <input id="couponInput" placeholder="Código de cupón" class="flex-1 min-w-0 rounded-xl border border-black/15 px-3 py-2 uppercase focus:outline-none focus:ring-2 focus:ring-brand" />
+      <button class="rounded-xl bg-ink text-white px-4 font-semibold">Aplicar</button>
+    </form>
+    <p id="couponMsg" class="text-sm -mt-2" aria-live="polite"></p>
+    <form id="customProductForm" class="rounded-2xl bg-[#F7F9F8] p-3 space-y-2">
+      <p class="text-sm font-semibold">¿Buscás otro producto?</p>
+      <label for="customProduct" class="sr-only">Producto a consultar</label>
+      <input id="customProduct" required maxlength="100" placeholder="Escribí el producto que necesitás" class="w-full rounded-xl border border-black/15 px-3 py-2 text-sm" />
+      <div class="flex gap-2">
+        <label for="customQty" class="sr-only">Cantidad</label>
+        <input id="customQty" type="number" min="1" max="50" value="1" class="w-20 rounded-xl border border-black/15 px-3 py-2 text-sm" />
+        <button class="flex-1 rounded-xl bg-ink text-white px-3 py-2 text-sm font-semibold">Agregar consulta</button>
+      </div>
+    </form>
+    <fieldset class="grid grid-cols-2 gap-2">
+      <legend class="sr-only">Forma de entrega</legend>
+      <label class="flex items-center gap-2 rounded-xl border border-black/15 p-3 cursor-pointer has-[:checked]:border-brand has-[:checked]:bg-brand-light text-sm font-medium"><input type="radio" name="mode" value="delivery" checked class="accent-[#0B7A4B]" /> Delivery</label>
+      <label class="flex items-center gap-2 rounded-xl border border-black/15 p-3 cursor-pointer has-[:checked]:border-brand has-[:checked]:bg-brand-light text-sm font-medium"><input type="radio" name="mode" value="retiro" class="accent-[#0B7A4B]" /> Retiro en local</label>
+    </fieldset>
+    <div id="deliveryFields" class="grid grid-cols-1 gap-2">
+      <label for="address" class="sr-only">Dirección de entrega</label>
+      <input id="address" placeholder="Dirección de entrega: calle y número" class="w-full rounded-xl border border-black/15 px-3 py-2" />
+    </div>
+    <fieldset class="grid grid-cols-2 gap-2">
+      <legend class="text-sm font-semibold col-span-2 mb-1">¿Cómo vas a pagar?</legend>
+      <label class="flex items-center gap-2 rounded-xl border border-black/15 p-3 cursor-pointer has-[:checked]:border-brand has-[:checked]:bg-brand-light text-sm"><input type="radio" name="payment" value="Efectivo" checked class="accent-[#0B7A4B]" /> Efectivo</label>
+      <label class="flex items-center gap-2 rounded-xl border border-black/15 p-3 cursor-pointer has-[:checked]:border-brand has-[:checked]:bg-brand-light text-sm"><input type="radio" name="payment" value="Transferencia" class="accent-[#0B7A4B]" /> Transferencia</label>
+    </fieldset>
+    <dl class="text-sm space-y-1">
+      <div class="flex justify-between"><dt>Subtotal</dt><dd id="subtotal">$ 0</dd></div>
+      <div class="flex justify-between text-brand"><dt>Descuento</dt><dd id="discount">-$ 0</dd></div>
+      <div class="flex justify-between"><dt>Delivery</dt><dd id="shipping">Sin cargo</dd></div>
+      <div class="flex justify-between font-display font-bold text-lg pt-2 border-t border-black/10"><dt>Total</dt><dd id="total">$ 0</dd></div>
+    </dl>
+  </div>
+  <div class="shrink-0 border-t border-black/10 bg-white px-4 sm:px-5 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-8px_20px_rgba(0,0,0,0.06)]">
+    <a id="sendOrder" target="_blank" rel="noopener" aria-disabled="true" class="w-full min-h-12 flex items-center justify-center gap-2 rounded-full bg-[#25D366] text-white px-4 py-3 font-bold text-base shadow-md hover:bg-[#1ebe5d] transition cursor-pointer opacity-50 pointer-events-none">
+      <i data-lucide="send" class="w-5 h-5"></i> Enviar pedido por WhatsApp
+    </a>
+    <p class="mt-1 text-center text-[11px] text-ink/50">Revisá tu pedido antes de enviarlo</p>
+  </div>
+</aside>
+
+<div id="toast" role="status" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 rounded-full bg-ink text-white px-4 py-2 text-sm opacity-0 transition pointer-events-none"></div>
+
+<script>
+const WA_NUMBER = '543874480723'; // Teléfono publicado; confirmar que tenga WhatsApp habilitado.
+const fmt = n => '$ ' + Math.round(n).toLocaleString('es-AR');
+const waUrl = text => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
+
+const PRODUCTS = [
+  { id: 1, name: 'Ibuprofeno 400 mg x 20 comp.', cat: 'Venta libre', price: 4850, old: 5900, icon: 'pill', bg: 'bg-brand-light', fg: 'text-brand' },
+  { id: 2, name: 'Protector solar FPS 50 200 ml', cat: 'Dermocosmética', price: 18900, old: null, tag: '2x1', icon: 'sun', bg: 'bg-sol-light', fg: 'text-[#B98500]' },
+  { id: 3, name: 'Crema hidratante facial 50 g', cat: 'Dermocosmética', price: 21400, old: 24900, icon: 'sparkles', bg: 'bg-celeste-light', fg: 'text-[#3E7DB8]' },
+  { id: 4, name: 'Pañales talle G x 60', cat: 'Bebés', price: 26500, old: 35300, tag: '-25%', icon: 'baby', bg: 'bg-sol-light', fg: 'text-[#B98500]' },
+  { id: 5, name: 'Vitamina C 1 g x 30 efervescentes', cat: 'Bienestar', price: 9800, old: null, icon: 'citrus', bg: 'bg-sol-light', fg: 'text-[#B98500]' },
+  { id: 6, name: 'Alcohol en gel 500 ml', cat: 'Cuidado personal', price: 3900, old: null, icon: 'droplets', bg: 'bg-celeste-light', fg: 'text-[#3E7DB8]' },
+  { id: 7, name: 'Termómetro digital flexible', cat: 'Bienestar', price: 12300, old: 14500, icon: 'thermometer', bg: 'bg-brand-light', fg: 'text-brand' },
+  { id: 8, name: 'Paracetamol 500 mg x 16 comp.', cat: 'Venta libre', price: 3200, old: null, icon: 'tablets', bg: 'bg-brand-light', fg: 'text-brand' },
+  { id: 9, name: 'Shampoo anticaspa 400 ml', cat: 'Cuidado personal', price: 8700, old: null, icon: 'bath', bg: 'bg-celeste-light', fg: 'text-[#3E7DB8]' },
+  { id: 10, name: 'Toallitas húmedas x 80', cat: 'Bebés', price: 2900, old: 3900, tag: '-25%', icon: 'hand-heart', bg: 'bg-sol-light', fg: 'text-[#B98500]' },
+];
+const CATS = ['Todos', ...new Set(PRODUCTS.map(p => p.cat))];
+
+const COUPONS = [
+  { code: 'BIENVENIDA10', title: '10% OFF', desc: 'En tu primera compra online', type: 'pct', value: 10, color: 'bg-brand text-white', tone: 'text-brand' },
+  { code: 'DERMO15', title: '15% OFF', desc: 'En dermocosmética', type: 'pct-cat', cat: 'Dermocosmética', value: 15, color: 'bg-celeste text-white', tone: 'text-celeste' },
+  { code: 'ENVIOGRATIS', title: 'Envío gratis', desc: 'En compras desde $15.000', type: 'ship', min: 15000, color: 'bg-sol text-ink', tone: 'text-sol' },
+];
+
+
+const FAQS = [
+  ['¿Puedo pedir medicamentos con receta?', 'Sí. Envianos por WhatsApp la foto de la receta o el número de receta electrónica y tu credencial. Validamos la cobertura y te confirmamos el precio con descuento.'],
+  ['¿Con qué obras sociales y prepagas trabajan?', 'PAMI, OSDE, Swiss Medical, Galeno, IOMA, OSECAC, Medifé y más de 40 coberturas. Si no ves la tuya, consultanos.'],
+  ['¿El delivery tiene costo?', 'Consultanos por WhatsApp para confirmar cobertura y disponibilidad. El delivery en Cafayate no tiene cargo.'],
+  ['¿Cómo puedo pagar?', 'Mercado Pago, transferencia, tarjetas de débito y crédito (hasta 6 cuotas sin interés) o efectivo al recibir.'],
+  ['¿Cuándo están de turno?', 'Publicamos el cronograma de turnos 24 hs todos los meses. Escribinos y te pasamos las próximas fechas.'],
+];
+
+const state = { filter: 'Todos', cart: {}, customItems: [], coupon: null, mode: 'delivery', payment: 'Efectivo' };
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.opacity = 1;
+  clearTimeout(toast.t); toast.t = setTimeout(() => t.style.opacity = 0, 1800);
+}
+
+function renderFilters() {
+  document.getElementById('filters').innerHTML = CATS.map(c => `
+    <button role="tab" aria-selected="${c === state.filter}" data-cat="${c}"
+      class="shrink-0 rounded-full px-4 py-2 text-sm font-medium border ${c === state.filter ? 'bg-ink text-white border-ink' : 'bg-white border-black/10 hover:border-brand'}">${c}</button>`).join('');
+}
+
+function renderProducts() {
+  const list = PRODUCTS.filter(p => state.filter === 'Todos' || p.cat === state.filter);
+  document.getElementById('productGrid').innerHTML = list.map(p => `
+    <article class="group rounded-2xl bg-white border border-black/5 p-3 sm:p-4 flex flex-col">
+      <div class="relative aspect-square rounded-xl ${p.bg} grid place-items-center">
+        <i data-lucide="${p.icon}" class="w-12 h-12 sm:w-16 sm:h-16 ${p.fg} group-hover:scale-110 transition"></i>
+        ${p.tag ? `<span class="absolute top-2 left-2 rounded-full bg-ink text-white text-xs font-bold px-2 py-0.5">${p.tag}</span>` : ''}
+      </div>
+      <p class="mt-3 text-xs text-ink/50">${p.cat}</p>
+      <h3 class="text-sm font-semibold leading-snug mt-0.5 flex-1">${p.name}</h3>
+      <div class="mt-2 flex items-baseline gap-2 flex-wrap">
+        <span class="font-display font-bold text-lg">${fmt(p.price)}</span>
+        ${p.old ? `<span class="text-xs text-ink/40 line-through">${fmt(p.old)}</span>` : ''}
+      </div>
+      <button data-add="${p.id}" class="mt-3 inline-flex items-center justify-center gap-1.5 rounded-full bg-brand text-white py-2 text-sm font-semibold hover:bg-brand-dark">
+        <i data-lucide="plus" class="w-4 h-4"></i> Agregar
+      </button>
+    </article>`).join('');
+  lucide.createIcons();
+}
+
+function renderCoupons() {
+  document.getElementById('couponGrid').innerHTML = COUPONS.map(c => `
+    <article class="relative rounded-3xl ${c.color} p-6 overflow-hidden">
+      <span class="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white"></span>
+      <span class="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-white"></span>
+      <p class="font-display font-extrabold text-3xl">${c.title}</p>
+      <p class="mt-1 opacity-80 text-sm">${c.desc}</p>
+      <div class="mt-5 pt-5 border-t border-dashed border-current/40 flex items-center justify-between gap-2">
+        <code class="font-mono font-bold tracking-wider">${c.code}</code>
+        <button data-copy="${c.code}" class="inline-flex items-center gap-1.5 rounded-full bg-white/90 text-ink px-3 py-1.5 text-xs font-semibold hover:bg-white">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i> Usar
+        </button>
+      </div>
+    </article>`).join('');
+}
+
+
+function renderFaq() {
+  document.getElementById('faqList').innerHTML = FAQS.map(([q, a]) => `
+    <details class="group py-4">
+      <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold">
+        ${q}<i data-lucide="chevron-down" class="w-5 h-5 shrink-0 transition group-open:rotate-180"></i>
+      </summary>
+      <p class="mt-3 text-ink/70 text-pretty">${a}</p>
+      <a href="${waUrl('Hola! Consulta: ' + q)}" target="_blank" rel="noopener" class="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-brand"><i data-lucide="message-circle" class="w-4 h-4"></i> Preguntar por WhatsApp</a>
+    </details>`).join('');
+  document.getElementById('waQuick').innerHTML = ['Quiero hacer un pedido', 'Tengo una receta', '¿Trabajan con mi obra social?', '¿Están de turno hoy?']
+    .map(q => `<a href="${waUrl('Hola! ' + q)}" target="_blank" rel="noopener" class="rounded-full border border-brand/30 text-brand px-3 py-2 text-sm font-medium hover:bg-brand-light">${q}</a>`).join('');
+}
+
+function totals() {
+  const items = Object.entries(state.cart).map(([id, qty]) => ({ ...PRODUCTS.find(p => p.id == id), qty }));
+  const customItems = state.customItems.map((item, index) => ({ ...item, id: `custom-${index}`, custom: true, price: 0 }));
+  const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
+  const c = state.coupon;
+  let discount = 0;
+  if (c?.type === 'pct') discount = subtotal * c.value / 100;
+  if (c?.type === 'pct-cat') discount = items.filter(i => i.cat === c.cat).reduce((s, i) => s + i.price * i.qty, 0) * c.value / 100;
+  return { items: [...items, ...customItems], subtotal, discount, shipping: 0, total: subtotal - discount, customItems };
+}
+
+function renderCart() {
+  const t = totals();
+  const count = t.items.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartItems').innerHTML = t.items.length ? t.items.map(i => `
+    <article class="flex items-center gap-3 rounded-2xl border border-black/10 bg-white p-3 shadow-sm">
+      <span class="grid place-items-center w-14 h-14 rounded-xl ${i.custom ? 'bg-brand-light' : i.bg} shrink-0"><i data-lucide="${i.custom ? 'search' : i.icon}" class="w-6 h-6 ${i.custom ? 'text-brand' : i.fg}"></i></span>
+      <div class="flex-1 min-w-0">
+        <p class="text-sm font-bold leading-snug whitespace-normal break-words">${i.name}</p>
+        <p class="mt-1 text-xs text-ink/60">${i.custom ? "Precio a confirmar" : `${fmt(i.price)} c/u`}</p>
+        <p class="mt-1 text-sm font-bold text-brand">${i.custom ? "A cotizar" : fmt(i.price * i.qty)}</p>
+      </div>
+      <div class="flex flex-col items-center gap-1 shrink-0">
+        <div class="flex items-center gap-1 rounded-full border border-black/10 bg-[#F7F9F8]">
+          ${i.custom ? `<button data-remove-custom="${i.id}" class="w-8 h-8 grid place-items-center text-red-600" aria-label="Quitar consulta"><i data-lucide="trash-2" class="w-4 h-4"></i></button><span class="w-5 text-center text-sm font-bold">${i.qty}</span>` : `<button data-dec="${i.id}" class="w-8 h-8 grid place-items-center" aria-label="Restar"><i data-lucide="minus" class="w-3.5 h-3.5"></i></button><span class="w-5 text-center text-sm font-bold">${i.qty}</span><button data-add="${i.id}" class="w-8 h-8 grid place-items-center" aria-label="Sumar"><i data-lucide="plus" class="w-3.5 h-3.5"></i></button>`}
+        </div>
+        <span class="text-[10px] text-ink/50">Cantidad</span>
+      </div>
+    </article>`).join('') : `
+    <div class="h-full grid place-items-center text-center text-ink/60">
+      <div><i data-lucide="shopping-bag" class="w-10 h-10 mx-auto text-ink/30"></i><p class="mt-3">Tu pedido está vacío.</p><p class="text-sm">Sumá productos o mandanos tu receta por WhatsApp.</p></div>
+    </div>`;
+  document.getElementById('subtotal').textContent = fmt(t.subtotal);
+  document.getElementById('discount').textContent = '-' + fmt(t.discount);
+  document.getElementById('shipping').textContent = state.mode === 'retiro' ? 'Retiro en local' : 'Sin cargo';
+  document.getElementById('total').textContent = fmt(t.total);
+  document.getElementById('deliveryFields').style.display = state.mode === 'delivery' ? '' : 'none';
+
+  const send = document.getElementById('sendOrder');
+  send.setAttribute('aria-disabled', String(!t.items.length));
+  send.classList.toggle('opacity-50', !t.items.length);
+  send.classList.toggle('pointer-events-none', !t.items.length);
+  const lines = t.items.filter(i => !i.custom).map(i => `• ${i.qty} x ${i.name} (${fmt(i.price * i.qty)})`).join('\n');
+  const addr = document.getElementById('address').value.trim();
+  const entrega = state.mode === 'delivery' ? `Delivery sin cargo${addr ? ' - Dirección: ' + addr : ' - Dirección pendiente de informar'}` : 'Retiro en el local';
+  const payment = document.querySelector('input[name=payment]:checked')?.value || state.payment;
+  const customLines = t.customItems.map(i => `• ${i.qty} x ${i.name} (consultar precio y disponibilidad)`).join('\n');
+  send.href = waUrl(`Hola Farmacia Pastor! Quiero hacer este pedido:\n${[lines, customLines].filter(Boolean).join('\n')}\n\nCupón: ${state.coupon?.code || 'ninguno'}\nEntrega: ${entrega}\nForma de pago: ${payment}\nSubtotal productos con precio: ${fmt(t.subtotal)}\nDescuento estimado: ${fmt(t.discount)}\nTotal parcial estimado: ${fmt(t.total)}\n\nPor favor, confirmen stock, precios y total final.`);
+  lucide.createIcons();
+}
+
+function addToCart(id) { state.cart[id] = (state.cart[id] || 0) + 1; renderCart(); }
+function applyCoupon(code) {
+  const c = COUPONS.find(c => c.code === code.trim().toUpperCase());
+  const msg = document.getElementById('couponMsg');
+  if (c) { state.coupon = c; msg.textContent = `Cupón ${c.code} aplicado: ${c.title} ${c.desc.toLowerCase()}.`; msg.className = 'text-sm -mt-2 text-brand'; }
+  else { msg.textContent = 'Ese cupón no es válido.'; msg.className = 'text-sm -mt-2 text-red-600'; }
+  renderCart();
+}
+
+const cartEl = document.getElementById('cart'), overlay = document.getElementById('cartOverlay');
+function openCart(v) {
+  cartEl.classList.toggle('translate-x-full', !v);
+  cartEl.setAttribute('aria-hidden', !v);
+  overlay.classList.toggle('hidden', !v);
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-add],[data-dec],[data-cat],[data-copy],[data-remove-custom],.filter-link');
+  if (!t) return;
+  if (t.dataset.add) { addToCart(+t.dataset.add); if (!t.closest('#cart')) toast('Agregado a tu pedido'); }
+  if (t.dataset.dec) { const id = t.dataset.dec; state.cart[id]--; if (state.cart[id] <= 0) delete state.cart[id]; renderCart(); }
+  if (t.dataset.removeCustom) { const index = Number(t.dataset.removeCustom.replace('custom-', '')); state.customItems.splice(index, 1); renderCart(); }
+  if (t.dataset.cat) { state.filter = t.dataset.cat; renderFilters(); renderProducts(); }
+  if (t.dataset.filter) { state.filter = t.dataset.filter; renderFilters(); renderProducts(); }
+  if (t.dataset.copy) {
+    navigator.clipboard?.writeText(t.dataset.copy).catch(() => {});
+    document.getElementById('couponInput').value = t.dataset.copy;
+    applyCoupon(t.dataset.copy); toast(`Cupón ${t.dataset.copy} aplicado`);
+  }
+});
+document.getElementById('openCart').onclick = () => openCart(true);
+document.getElementById('closeCart').onclick = () => openCart(false);
+overlay.onclick = () => openCart(false);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') openCart(false); });
+document.getElementById('couponForm').onsubmit = e => { e.preventDefault(); applyCoupon(document.getElementById('couponInput').value); };
+document.querySelectorAll('input[name=mode]').forEach(r => r.onchange = () => { state.mode = r.value; renderCart(); });
+document.getElementById('address').oninput = renderCart;
+document.getElementById('customProductForm').onsubmit = e => {
+  e.preventDefault();
+  const name = document.getElementById('customProduct').value.trim();
+  const qty = Math.max(1, Math.min(50, Number(document.getElementById('customQty').value) || 1));
+  if (!name) return;
+  state.customItems.push({ name, qty });
+  document.getElementById('customProduct').value = '';
+  document.getElementById('customQty').value = 1;
+  renderCart(); toast('Consulta agregada al pedido');
+};
+document.querySelectorAll('input[name=payment]').forEach(r => r.onchange = () => { state.payment = r.value; renderCart(); });
+const waToggle = document.getElementById('waToggle');
+waToggle.onclick = () => {
+  const open = document.getElementById('waPanel').classList.toggle('hidden') === false;
+  waToggle.setAttribute('aria-expanded', open);
+};
+document.querySelectorAll('.wa-link').forEach(a => a.href = waUrl(a.dataset.wa));
+
+renderFilters(); renderProducts(); renderCoupons(); renderFaq(); renderCart();
+</script>
+</body>
+</html>
